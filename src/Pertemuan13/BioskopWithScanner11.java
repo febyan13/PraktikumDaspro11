@@ -24,10 +24,19 @@ public class BioskopWithScanner11 {
                     while (true) {
                         System.out.print("Masukkan nama: ");
                         nama = febyline.nextLine();
-                        System.out.print("Masukkan baris: ");
-                        baris = feby.nextInt();
-                        System.out.print("Masukkan kolom: ");
-                        kolom = feby.nextInt();
+                         while (true) {
+                            System.out.print("Masukkan baris: ");
+                            baris = feby.nextInt();
+                            System.out.print("Masukkan kolom: ");
+                            kolom = feby.nextInt();
+                            feby.nextLine();
+
+                            if (baris < 1 || baris > penonton.length || kolom < 1 || kolom > penonton[0].length) {
+                                System.out.println("Kursi tidak tersedia! Coba lagi.");
+                            } else {
+                                break;
+                            }
+                        }
 
                         penonton[baris - 1][kolom - 1] = nama;
 
@@ -58,3 +67,4 @@ public class BioskopWithScanner11 {
 
     }
 }
+
