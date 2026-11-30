@@ -9,11 +9,12 @@ public class Tugas1 {
         
         int jawaban;
         double totKeseluruhan=0;
+        double totRataPer=0;
+        double rataPertanyaan;
         int survei[][] = new int [10][6];
 
-        double totRataPer=0;
         for (int i = 0; i < survei.length; i++) {
-            System.out.println("Responden ke-"+(i+1));
+            System.out.println("============== RESPONDEN KE-"+(i+1)+" ==============");
             double totalNilai=0;
             double rataPert=0;
             for (int j = 0; j < survei[0].length; j++) {
@@ -33,12 +34,19 @@ public class Tugas1 {
             totKeseluruhan+=totalNilai;
             rataPert = totalNilai/survei[0].length;
             totRataPer+=rataPert;
-            System.out.println("Rata-rata pertanyaan: "+rataPert);
+            System.out.println("Rata-rata Responden ke-"+(i+1)+": "+rataPert);
         }
         System.out.println();
-        double rataResponder = totRataPer/survei.length;
-        System.out.println("Rata-rata Responder: "+rataResponder);
+        System.out.println("================ HASIL ================");
+        for (int i = 0; i < survei[0].length; i++) {
+            double totpertanyaan=0;
+            for (int j = 0; j < survei.length; j++) {
+                totpertanyaan+=survei[j][i];
+            }
+            rataPertanyaan=totpertanyaan/survei.length;
+            System.out.println("Rata-rata pertanyaan ke-"+(i+1)+": "+rataPertanyaan);
+        }
         double rataKeseluruhan = totKeseluruhan/(survei.length*survei[0].length);
-        System.out.println("Rata-rata keseluruhan: "+rataKeseluruhan);
+        System.out.println("Rata-rata keseluruhan\t  : "+rataKeseluruhan);
     }
 }
