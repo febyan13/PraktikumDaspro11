@@ -33,6 +33,29 @@ public class Kafe11 {
         return hargaTotal;
     }
 
+    public static int hitungDiskon(int total, String kodePromo, boolean isMember) {
+        double totalDiskon;
+        double persen=0;
+
+        if (kodePromo.equalsIgnoreCase("DISKON50")) {
+            persen=0.5;
+        }
+        else if (kodePromo.equalsIgnoreCase("DISKON30")) {
+            persen=0.3;
+        }
+        else {
+            System.out.println("Kode promo invalid");
+        }
+
+        if (isMember) {
+            persen+=0.1;
+        }
+
+        total*=persen;
+        return total;
+
+    }
+
     public static void main(String[] args) {
 
         Scanner feby = new Scanner(System.in);
@@ -67,6 +90,15 @@ public class Kafe11 {
             totalBayar+=hitungTotalHarga11(pilihanMenu, banyakItem); 
         }
 
+        feby.nextLine();
+        System.out.print("Masukkan kode promo: ");
+        String kode=feby.nextLine();
+        boolean isMember=status.equalsIgnoreCase("y");
+        int diskon=hitungDiskon(totalBayar, kode, false);
+        int totalSemua=totalBayar-diskon;
+        
         System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
+        System.out.println("Diskon        : Rp" + diskon);
+        System.out.println("Total dibayar : Rp" + totalSemua);
     }
 }
