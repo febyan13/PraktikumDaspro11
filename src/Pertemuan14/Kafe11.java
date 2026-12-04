@@ -2,10 +2,9 @@ package Pertemuan14;
 
 import java.util.Scanner;
 
-public class Kafe11 {   
+public class Kafe11 {
     public static void Menu(String namaPelanggan, String isMember, int jamKunjung) {
 
-        
         System.out.println("Selamat datang, " + namaPelanggan + "!");
 
         if (jamKunjung>=14 && jamKunjung<=16) {
@@ -26,8 +25,16 @@ public class Kafe11 {
         System.out.println("===========================");
         System.out.println("Silakan pilih menu yang Anda inginkan.");
     }
+
+    public static int hitungTotalHarga11(int pilihanMenu, int banyakItem) {
+        int[] hargaItems = {15000, 20000, 22000, 12000, 10000, 18000};
+
+        int hargaTotal = hargaItems[pilihanMenu - 1] * banyakItem;
+        return hargaTotal;
+    }
+
     public static void main(String[] args) {
-        
+
         Scanner feby = new Scanner(System.in);
         String nama,status;
         int jam;
@@ -39,7 +46,16 @@ public class Kafe11 {
         System.out.print("Jam kunjung: ");
         jam=feby.nextInt();
         feby.nextLine();
-        
+
         Menu(nama, status, jam);
+
+        System.out.print("\nMasukkan nomor menu yang ingin Anda pesan: ");
+        int pilihanMenu = feby.nextInt();
+        System.out.print("Masukkan jumlah item yang ingin dipesan: ");
+        int banyakItem = feby.nextInt();
+
+        int totalBayar = hitungTotalHarga11(pilihanMenu, banyakItem);
+
+        System.out.println("Total harga untuk pesanan Anda: Rp" + totalBayar);
     }
 }
