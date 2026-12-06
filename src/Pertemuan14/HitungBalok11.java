@@ -16,23 +16,31 @@ public class HitungBalok11 {
 
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
+        int p, l, t;
 
-        int p, l, t, L, vol;
-
-        System.out.print("Masukkan panjang: ");
+        System.out.println("Masukkan panjang");
         p = input.nextInt();
 
-        System.out.print("Masukkan lebar: ");
+        System.out.println("Masukkan lebar");
         l = input.nextInt();
 
-        System.out.print("Masukkan tinggi: ");
+        System.out.println("Masukkan tinggi");
         t = input.nextInt();
 
-        L = hitungLuas(p, l);
-        System.out.println("Luas Persegi Panjang adalah " + L);
+        // Versi TANPA fungsi
+        int L = p * l;
+        int vol = p * l * t;
+        System.out.println("\n=== Tanpa Fungsi ===");
+        System.out.println("Luas persegi panjang adalah " + L);
+        System.out.println("Volume balok adalah " + vol);
 
-        vol = hitungVolume(t, p, l);
-        System.out.println("Volume Balok adalah " + vol);
+        // Versi DENGAN fungsi
+        int luasFungsi = hitungLuas(p, l);
+        int volFungsi = hitungVolume(t, p, l);
+        System.out.println("\n=== Dengan Fungsi ===");
+        System.out.println("Luas Persegi Panjang adalah " + luasFungsi);
+        System.out.println("Volume Balok adalah " + volFungsi);
+
         input.close();
     }
 }
