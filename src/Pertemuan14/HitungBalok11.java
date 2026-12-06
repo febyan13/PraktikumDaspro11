@@ -14,32 +14,26 @@ public class HitungBalok11 {
         return volume;
     }
 
+    static int hitungLuasPermukaanBalok(int p, int l, int t) {
+        return 2 * (hitungLuas(p, l) + hitungLuas(p, t) + hitungLuas(l, t));
+    }
+
     public static void main(String[] args) {
         Scanner input = new Scanner(System.in);
-        int p, l, t;
 
-        System.out.println("Masukkan panjang");
-        p = input.nextInt();
+        for (int i = 1; i <= 3; i++) {
+            System.out.println("Balok ke-" + i);
+            System.out.print("Masukkan panjang: ");
+            int p = input.nextInt();
+            System.out.print("Masukkan lebar  : ");
+            int l = input.nextInt();
+            System.out.print("Masukkan tinggi : ");
+            int t = input.nextInt();
 
-        System.out.println("Masukkan lebar");
-        l = input.nextInt();
-
-        System.out.println("Masukkan tinggi");
-        t = input.nextInt();
-
-        // Versi TANPA fungsi
-        int L = p * l;
-        int vol = p * l * t;
-        System.out.println("\n=== Tanpa Fungsi ===");
-        System.out.println("Luas persegi panjang adalah " + L);
-        System.out.println("Volume balok adalah " + vol);
-
-        // Versi DENGAN fungsi
-        int luasFungsi = hitungLuas(p, l);
-        int volFungsi = hitungVolume(t, p, l);
-        System.out.println("\n=== Dengan Fungsi ===");
-        System.out.println("Luas Persegi Panjang adalah " + luasFungsi);
-        System.out.println("Volume Balok adalah " + volFungsi);
+            System.out.println("Luas permukaan balok: " + hitungLuasPermukaanBalok(p, l, t));
+            System.out.println("Volume balok        : " + hitungVolume(t, p, l));
+            System.out.println();
+        }
 
         input.close();
     }
