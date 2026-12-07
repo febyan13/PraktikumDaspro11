@@ -1,15 +1,17 @@
 package Pertemuan14;
 
+import java.util.Scanner;
+
 public class RekapLaundry11 {
 
     static int[][] inputBerat(int[][] berat) {
         return berat;
     }
 
-    static void tampilData(int[][] berat, String[] Hari, String[] layanan, int[] harga) {
+    static void tampilData(int[][] berat, String[] layanan, int[] harga) {
         System.out.printf("%-16s %-10s", "Layanan", "Harga/kg");
-        for (int i = 0; i < Hari.length; i++) {
-            System.out.printf("%-10s", Hari[i]);
+        for (int i = 0; i < berat[0].length; i++) {
+            System.out.printf("%-10s", "Hari ke-" + (i + 1));
         }
         System.out.println();
         for (int i = 0; i < berat.length; i++) {
@@ -67,21 +69,47 @@ public class RekapLaundry11 {
     }
 
     public static void main(String[] args) {
-        int[][] Berat = { { 12, 15, 10, 18, 20, 25 }, { 20, 18, 22, 15, 30, 35 }, { 8, 5, 10, 7, 6, 12 },
-                { 3, 6, 2, 5, 8, 10 } };
-        String[] layanan = { "Cuci Kering", "Cuci Setrika", "Setrika Saja", "Express" };
-        int[] harga = { 6000, 8000, 5000, 12000 };
-        String[] hari = { "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu" };
 
+        Scanner feby = new Scanner(System.in);
+
+        System.out.print("Jumlah layanan: ");
+        int jmlLayanan = feby.nextInt();
+        System.out.print("Jumlah Hari: ");
+        int jmlHari = feby.nextInt();
+        feby.nextLine();
+
+        int[][] Berat = new int[jmlLayanan][jmlHari];
+        String[] layanan = new String[jmlLayanan];
+
+        System.out.println("\n====== Masukkan Nama Layanan ======");
+        for (int i = 0; i < jmlLayanan; i++) {
+            System.out.print("Nama layanan ke-" + (i + 1) + ": ");
+            layanan[i] = feby.nextLine();
+        }
+
+        int[] harga = new int[jmlLayanan];
+        System.out.println("\n====== Masukkan Harga Perlayanan ======");
+        for (int i = 0; i < jmlLayanan; i++) {
+            System.out.print("Harga layanan " + layanan[i] + ": Rp.");
+            harga[i] = feby.nextInt();
+        }
+
+        for (int i = 0; i < Berat.length; i++) {
+            System.out.println("\n====== Masukkan Berat Layanan " + layanan[i] + " ======");
+            for (int j = 0; j < Berat[0].length; j++) {
+                System.out.print("Hari ke-" + (j + 1) + " (kg): ");
+                Berat[i][j] = feby.nextInt();
+            }
+        }
         inputBerat(Berat);
-        tampilData(Berat, hari, layanan, harga);
+        tampilData(Berat, layanan, harga);
         System.out.println("\n======= Total Berat Perlayanan ======");
         for (int i = 0; i < layanan.length; i++) {
             System.out.println("Total berat layanan " + layanan[i] + ": " + totalPerLayanan(Berat, i) + " kg");
         }
         tampilLayananTertinggi(layanan, Berat);
         int idx = HariTersibuk(Berat);
-        System.out.println("Hari tersibuk: " + hari[idx]);
+        System.out.println("Hari tersibuk adalah hari ke-" + (idx+1));
         System.out.println("\n====== PENDAPATAN ======");
         hitungPendapatan(harga, layanan, Berat);
     }
